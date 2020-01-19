@@ -79,6 +79,8 @@ To avoid rebuilding let's add a third party source and install snapshot package
 sudo sync
 sudo apt-get update -y
 sudo apt-get install -y base-files gnupg
+
+package=iotjs
 cat /etc/os-release && . /etc/os-release
 distro="${ID}_${VERSION_ID}"
 [ "debian" != "${ID}" ] || distro="${distro}.0"
@@ -92,13 +94,12 @@ curl ${url}/Release.key | sudo apt-key add -v -
 echo "deb [allow-insecure=yes] $url /" | sudo tee "${file}"
 curl "$url/Release.key" | sudo apt-key add -
 sudo apt-get update -y
-apt-cache show iotjs
-apt-cache show iotjs-snapshot
-package=iotjs
+apt-cache show ${package}
+apt-cache show ${package}-snapshot
 version=$(apt-cache show "$package-snapshot" | grep 'Version:' | cut -d' ' -f2 | sort -n | head -n1 || echo 0)
 sudo apt-get install -y --allow-downgrades --allow-unauthenticated \
   ${package}-snapshot="$version" ${package}="$version"
-dpkg -s iotjs' # Should print a 0.0* version
+dpkg -s ${package} # Should print a 0.0* version
 ```
 
 This above snipped was tested on:
