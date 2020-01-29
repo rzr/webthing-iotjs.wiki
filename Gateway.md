@@ -441,23 +441,28 @@ While I use a bigger space for docker :
 
 ```shell
 cat /etc/os-release # PRETTY_NAME="Fedora 24 (Twenty Four)"
-sudo=sudo # Or configure your sudoers
+sudo=$(which sudo) || echo "" # Or configure your sudoers
 $sudo sync
 
 $sudo dnf install docker docker-compose screen time git etckeeper jq
 screen # Press "Ctrl+a c" : to open a new terminal
 
-$sudo systemctl stop docker
-lsblk # Bottom USB slot is sda
-disk="/dev/sda" # TODO: update if needed (ie: /dev/disk/by-id/usb-*)
-mnt="/var/lib/docker"
-$sudo umount /dev/sda 
-$sudo mkfs.ext4 -L webthings "$disk" # TODO: verify $part variable
 
+disk='/dev/disk/by-id/usb-Generic_Mass-Storage-0:0'
+lsblk # Bottom USB slot is sda
+
+# disk="/dev/sda" # TODO: update if needed (ie: /dev/disk/by-id/usb-*)
+$sudo umount /dev/sda 
+$sudo mkfs.ext4 -L webthings "$disk" # TODO: verify $disk variable
+
+dev='/dev/disk/by-label/docker'
+mnt="/var/lib/docker"
+$sudo systemctl stop docker
 $sudo mkdir -p "$mnt"
-$sudo mount "$disk" "$mnt"
+$sudo mount "$dev" "$mnt"
 $sudo systemctl restart docker
 $sudo docker version # docker-common-1.10.3-55.gite03ddb8.fc24.armv7hl
+
 cd "$mnt"
 sudo mkdir -p ./${HOME}
 sudo chown ${USER} ./${HOME}
@@ -544,6 +549,52 @@ time $sudo docker-compose up || time docker build .
 Expected:
 
 * http://artik.local:8080
+
+
+#### DOCKER: OE BASE (WIP) ####
+
+Using meta-virtualization on STM32MP1:
+
+```
+U-Boot SPL 2018.11-stm32mp-r3 (Jan 28 2020 - 10:25:44 +0000)
+Model: STMicroelectronics STM32MP157C-DK2 Discovery Board
+RAM: DDR3-1066/888 bin G 1x4Gb 533MHz v1.45
+Trying to boot from MMC1
+
+cat /proc/version 
+Linux version 4.19.49 (oe-user@oe-host) (gcc version 8.3.0 (GCC)) #1 SMP PREEMPT Tue Jan 28 09:01:53 UTC 2020
+
+
+sudo=$(which sudo) || echo "" # Or configure your sudoers
+
+dev="/dev/disk/by-id/usb-Generic_Mass-Storage-0:0"
+label="swap"
+$sudo mkswap -L "$label" "$dev"
+
+dev=/dev/disk/by-label/swap
+swapon $dev
+
+/etc/init.d/cgroups-init start
+
+dev=/dev/disk/by-label/docker
+mnt=/var/lib/docker
+/etc/init.d/docker.init stop
+mount $dev $mnt
+/etc/init.d/docker.init start
+
+/usr/bin/dockerd --pidfile /var/run/dockerd.pid '--registry-mirror=http://localhost:5000' '--insecure-registry=http://localhost:5000' --raw-logs
+Error starting daemon: Devices cgroup isn't mounted
+
+zcat /proc/config.gz | grep CONFIG_CGROUP_DEVICE
+# CONFIG_CGROUP_DEVICE is not set
+
+
+ifconfig  eth0 192.168.1.144 up
+
+```
+
+* <https://github.com/CrossStream/meta-virtualization/tree/sandbox/rzr/review/master>
+* <https://git.yoctoproject.org/cgit/cgit.cgi/meta-virtualization/>
 
 
 #### EXTRA: #####
