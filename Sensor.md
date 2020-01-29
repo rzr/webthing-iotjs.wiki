@@ -306,8 +306,9 @@ More hints shared at:
 
 Relate to:
 
-* https://github.com/w3c/ambient-light/issues/9
-* https://github.com/mozilla-iot/schemas/issues/48
+* https://github.com/mozilla-iot/schemas/pull/37 (Merged)
+* https://github.com/w3c/ambient-light/issues/9 (Open)
+* https://github.com/mozilla-iot/schemas/issues/48 (Open)
 * https://ams.com/search#/TMD37821
 
 
