@@ -389,7 +389,7 @@ sudo apt-get install i2c-tools
 * <https://github.com/rzr/webthing-iotjs/wiki/Gateway>
 * <https://github.com/rzr/webthing-iotjs/wiki/Sensor>
 * <https://fosdem.org/2019/schedule/event/project_things/>
-* <https://medium.com/samsung-internet-dev/sensors-webthings-bc48ad9963dd>
+* <https://medium.com/samsung-internet-dev/sensors-webthings-bc48ad9963dd#>
 
 ## LICENSE: ##
 
