@@ -466,7 +466,7 @@ $sudo docker version # docker-common-1.10.3-55.gite03ddb8.fc24.armv7hl
 cd "$mnt"
 sudo mkdir -p ./${HOME}
 sudo chown ${USER} ./${HOME}
-cd ./${HOME}
+cd ./${HOME} 
 ```
 
 #### DOCKER: NODE BASE ####
