@@ -8,6 +8,7 @@ help:
 	@echo "### Usage:"
 	@echo "# make sync"
 	@echo "# make start"
+	@echo "# make docker"
 
 sync:
 	-git.sh op wip
@@ -23,13 +24,14 @@ setup:
 	gem install gollum
 
 start:
+	ls *.md
 	gollum --port ${port}
 
 open:
-	x-www-brower ${url}
+	x-www-browser ${url}
 
 build:
 	sync
 
 docker: docker-compose.yml
-	docker-compose up
+	docker-compose up --build
