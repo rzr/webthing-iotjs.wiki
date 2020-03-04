@@ -171,7 +171,7 @@ You can start filling your dashboard with Virtual Resources,
 
 First hit the “burger menu” icon, go to settings page, and then go to the addons page.
 
-Here you can enable a “Virtual Things” adapter:
+Here you can enable a "Virtual Things" adapter:
 
 * URL: http://gateway.local/settings/addons/
 
