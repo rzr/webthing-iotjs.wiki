@@ -61,6 +61,8 @@ While some decribed WoT as the HTML for IoT,
 think that WoT protocols are mostly for machines than humans,
 technically we are talking about REST API and JSON Schemas for semantics.
 
+## WHAT ? ##
+
 The webthing simplified implementation of WoT principiles is done at different levels;
 
 * Native Webthings devices speaks WebThings on HTTP
@@ -73,11 +75,21 @@ https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png
 https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framework-connecting-devices-web/#
 "ThingsGateway")
 
+## HOW ? ##
 
-## SETUP ##
+### SETUP ###
 
-Today we will cover how can Odroid-Xu4 can be a good board for hosting WebThing gateway software
+Today we will cover how can Odroid-Xu4 can be a valid single board computer
+for hosting WebThing gateway software 
 which was originaly developed on reference target Raspberry Pi.
+
+Following instructions should also work for other Odroids with minor adaptations.
+May I suggest to use (
+https://www.hardkernel.com/shop/odroid-h2/
+)[Odroid-H2], it should be simpler to use x86_64 CPU architecture.
+
+
+### ARMBIAN ###
 
 
 ```
@@ -389,6 +401,11 @@ user
 email
 password
 password
+
+
+![virtual-things](
+https://camo.githubusercontent.com/889a86101e7da4037c3f4bfbb05a5899f5eae0f7/68747470733a2f2f732d6f70656e736f757263652e6f72672f77702d636f6e74656e742f75706c6f6164732f323031382f30342f7669727475616c2d7468696e67732d31303234783739352e706e67#./file/virtual-things-1024x795.png
+)
 
 
 ## ADDONS ##

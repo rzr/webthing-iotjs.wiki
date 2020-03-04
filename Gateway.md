@@ -206,7 +206,9 @@ Then press “Done” at bottom.
 
 From this point, you can decide to control a virtual lamp from the UI, and even establish some basic rules (second entry in menu) with more virtual resources.
 
-![virtual-things](https://s-opensource.org/wp-content/uploads/2018/04/virtual-things-1024x795.png)
+![virtual-things](
+https://camo.githubusercontent.com/889a86101e7da4037c3f4bfbb05a5899f5eae0f7/68747470733a2f2f732d6f70656e736f757263652e6f72672f77702d636f6e74656e742f75706c6f6164732f323031382f30342f7669727475616c2d7468696e67732d31303234783739352e706e67#./file/virtual-things-1024x795.png
+)
 
 
 #### ADAPTERS: ###
