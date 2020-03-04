@@ -83,6 +83,12 @@ Today we will cover how can Odroid-Xu4 can be a valid single board computer
 for hosting WebThing gateway software 
 which was originaly developed on reference target Raspberry Pi.
 
+[![Odroid-XU4](
+https://cdn.hardkernel.com/wp-content/uploads/2018/11/XU4SpecialPriceOffer.jpg
+)](
+https://www.hardkernel.com/shop/odroid-xu4-special-price/
+"Odroid-XU4")
+
 Following instructions should also work for other Odroids with minor adaptations.
 May I suggest to use (
 https://www.hardkernel.com/shop/odroid-h2/
