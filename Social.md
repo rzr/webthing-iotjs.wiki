@@ -19,7 +19,11 @@ But if you don't know about it you're welcome to join now and practice it (ping 
 * https://joinmastodon.org/
 * https://en.wikipedia.org/wiki/Mastodon_(software)
 
-[![Presentation](https://image.slidesharecdn.com/webthing-iotjs-20181022rzr-181027220201/95/webthingiotjs20181022rzr-25-638.jpg)](https://www.slideshare.net/slideshow/embed_code/key/BGdKOn9HHRF4Oa#webthing-iotjs# "WebThingIotJs")
+[![Presentation](
+https://image.slidesharecdn.com/webthing-iotjs-20181022rzr-181027220201/95/webthingiotjs20181022rzr-25-638.jpg
+)](
+https://www.slideshare.net/slideshow/embed_code/key/BGdKOn9HHRF4Oa#webthing-iotjs# "WebThingIotJs"
+)
 
 
 ## DEMO: ##
