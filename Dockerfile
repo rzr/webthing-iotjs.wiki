@@ -15,10 +15,11 @@ RUN gem install github-linguist
 RUN gem install gollum
 RUN gem install org-ruby  # optional
 
-LABEL maintainer="Philippe Coval (p.coval@samsung.com)"
+LABEL maintainer="Philippe Coval (rzr@users.sf.net)"
 ENV project webthing-iotjs-wiki
-COPY . /usr/local/${project}/${project}
-WORKDIR /usr/local/${project}/${project}
+ENV workdir /usr/local/opt/${project}/src/${project}
+COPY . ${workdir}/
+WORKDIR ${workdir}
 
 EXPOSE 8888
 ENTRYPOINT [ "/usr/bin/make" ]
