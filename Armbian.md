@@ -90,9 +90,11 @@ https://www.hardkernel.com/shop/odroid-xu4-special-price/
 "Odroid-XU4")
 
 Following instructions should also work for other Odroids with minor adaptations.
-May I suggest to use (
+If you need to pick one, may I suggest to consider to get 
+[Odroid-H2](
 https://www.hardkernel.com/shop/odroid-h2/
-)[Odroid-H2], it should be simpler to use x86_64 CPU architecture.
+)
+, it should be a bit simpler to develop on x86_64 CPU architecture.
 
 
 ### ARMBIAN ###
