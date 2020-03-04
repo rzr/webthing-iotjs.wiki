@@ -210,6 +210,34 @@ https://github.com/mozilla-iot/gateway-deb/pull/9
 
 
 
+
+
+
+
+some are adapting
+
+
+Let's check 
+
+Add radio
+
+http://odroidxu4.local:8080/things
+
+Radio
+Save
+Done
+
+
+https://github.com/flatsiedatsie/internet-radio/blob/master/pkg/internet_radio.py
+
+
+install -d -o webthings  /var/run/webthings-gateway/.mozilla-iot/data/internet-radio
+chmod a+rwX -R  /var/run/webthings-gateway/.mozilla-iot/data/internet-radio
+
+root@odroidxu4:/etc/webthings-gateway/addons/internet-radio# ffplay -nodisp  /usr/share/sounds/alsa/Front_Center.wav
+root@odroidxu4:/etc/webthings-gateway/addons/internet-radio# addgroup webthings audio
+
+
 ## MISC ##
 
 * <https://gitlab.com/webthings/all-webthings/tree/master/webthings/system-resources#>

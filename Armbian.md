@@ -250,7 +250,7 @@ from its hostname.
 ssh root@odroidxu4.local
 ```
 
-## VOLATILE STORAGE: ##
+## EXTRA STORAGE: ##
 
 Optionnaly you can skip or use this trick to preserve SDcard's life span.
 I just plugged a pair of USB sticks of 4GB each to the 2 USB3 ports of ODroid.
@@ -326,7 +326,7 @@ to make sure the whole process is replicable.
 It was for latest release 0.11.0, so I published 
 "webthings-gateway_0.11.0-1_armhf-debian-buster.deb" package at:
 
-https://bintray.com/rzr/deb/webthings-gateway#files
+* <https://bintray.com/rzr/deb/webthings-gateway#files>
 
 Feel free to install this one or rebuild on device 
 using the following steps:
@@ -446,35 +446,33 @@ https://camo.githubusercontent.com/889a86101e7da4037c3f4bfbb05a5899f5eae0f7/6874
 )
 
 
-## ADDONS ##
+## JOIN COMMUNITY: ##
 
-Add radio
+We just validated that our setup is working using mock devices, 
+so next step is to  look at other addons.
 
-http://odroidxu4.local:8080/things
+Today there are above 100, this is a great showcase of community contributions.
 
-Radio
-Save
-Done
+A typical use of add on adapter is to connect a device that speaks an other protocol,
+then the addon is just translated to WebThings abstractions 
+so the gateway can support Zigbee, ZWave devices you'll find on the market.
 
+That said some addons might not work flawlessly on our Odroid-XU4 setup,
+so please report issues to related projects, I (@rzr on github) 'll be glad to share hints or fixes.
 
-https://github.com/flatsiedatsie/internet-radio/blob/master/pkg/internet_radio.py
+It goes even behond that that, any stuff that has an API can be managed using webthing platform.
+As an example I made the Activity Pub adapter that allows to post message to 
+mastodon social network when some conditions are met.
 
+Automations are possible using the rule engine where user can link sensors to actuators
+to establish "smart behaviours".
 
-
-install -d -o webthings  /var/run/webthings-gateway/.mozilla-iot/data/internet-radio
-chmod a+rwX -R  /var/run/webthings-gateway/.mozilla-iot/data/internet-radio
-
-
-root@odroidxu4:/etc/webthings-gateway/addons/internet-radio# ffplay -nodisp  /usr/share/sounds/alsa/Front_Center.wav
-root@odroidxu4:/etc/webthings-gateway/addons/internet-radio# addgroup webthings audio
-
-
-## CONCLUSION ##
-
-
+To conclude, 
 Mozilla's WebThings project is a good demonstration about how a service could look same to user
 but is opperated totally differently what you'll find today on the IoT market.
-Remote control is possible for a progressive web app served by the gateway itself.
+Remote control is possible from a progressive web app served by the gateway itself.
 
 In my opinion, This is much simpler and trustworthy that a closed source application 
 you're forced to installed to get access to the devices you bought.
+
+Your feedback is welcome, then webthings can be detailed more.
