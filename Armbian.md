@@ -105,6 +105,12 @@ this image wont work on non Pi devices.
 Hopefully the Armbian project is also providing latest debian to various ARM boards.
 As well as Ubuntu which is also a derivate work of debian.
 
+[![Armbian](
+https://www.armbian.com/wp-content/uploads/2018/03/logo2.png
+)](
+https://www.armbian.com/
+"Armbian")
+
 Debian or Ubuntu flavor of Armbian will work on Odroid-XU4,
 but let's download and then dump the debian minimal image to a SD card.
 
