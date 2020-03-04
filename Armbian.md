@@ -2,7 +2,7 @@
 
 Mozilla WebThings is a platform for controlling home's devices.
 
-It's main purpose is to give user the ability to setup and control
+Its main purpose is to give users the ability to setup and control
 a smart home without relying on third party services.
 
 This article will tell you why and how to set it up on ODROID-XU4.
@@ -15,21 +15,20 @@ https://iot.mozilla.org/
 
 ## WHY ? ##
 
-Since a couple of years, cloud operated devices showed some limitations
-regarding reliability or privacy and other annoyances 
-such as interoperability I will not detail for now.
+Since a couple of years, cloud operated devices showed some limitations.
+Details about annoyances such as interoperability or reliability will not be covered.
 
 Let's focus on just the privacy concern:
-I personally consider that reveling (any) user's data is a problem that everyone should consider
-before adopting any service or deploying any devices in their environment.
-Those who claim that they have nothing to hide are welcome to share their credit cards numbers.
-So be wise, nice and responsible because your privacy policy is not just a personal thing, 
-your choices will also affect other family members or even your guests.
+I personally consider that taking or revealing (any) user's data without his own free will
+is a problem that everyone should consider.
+(Those who claim that they have nothing to hide are welcome to share their credit cards numbers.)
+So please be wise and nice 
+before adopting a service or connecting devices
+because your privacy policy will also affect other family members or even your guests.
 
-Hopefully since a couple of years some progress also in regulation domain.
+Hopefully since a couple of years some progress are noticeable on regulation's side.
 Europe started with GDPR which is introducing some concepts in the chain of personal data.
-Like article 25 which recommends "Privacy by Design" architectures.
-Since others states followed (UK, California...).
+Precisely article 25 recommends "Privacy by Design" architectures.
 
 [![GPDR](
 https://image.flaticon.com/icons/svg/1355/1355238.svg
@@ -40,31 +39,30 @@ https://edpb.europa.eu/our-work-tools/public-consultations-art-704/2019/guidelin
 Icons made by <a href="https://www.flaticon.com/authors/wichaiwi" title="Wichai.wi">Wichai.wi</a> from <a href="https://www.flaticon.com/" title="Flaticon"> www.flaticon.com</a>
 
 
-
 ## WHO ? ##
 
-It is reasonable to predict that connected devices market might change in near future.
+It is reasonable to predict that connected devices market will change soon or later.
 
-Meanwhile, you can be ahead and adopt Mozilla IoT platform.
-Since dawn of its development the project was explicitly designed 
+Meanwhile, you can be ahead and try FLOSS projects that did not wait regulations to enable privacy.
+
+Since dawn of Mozilla IoT platform development the project was explicitly designed 
 to avoid that *your* data goes to *someone else*'s cloud.
 
 The key principle is pretty simple:
-all home devices are connected to the home network,
-and data just stays in, nothing is going out of sight.
+all home devices are connected only to home's network,
+so data just stays in, nothing is going out of sight.
 
 Without getting too depth in details,
 there are many IoT standards today,
 and probably none will be appropriate to match all use cases.
-But there are many overlaps that could be abstracted with common technology,
-this is the mission of W3C the organization
+That said a common technology can abstract many overlaps.
+This is the mission of W3C the organization
 known for the standardization of the world wide web (HTML/HTTP/XML...).
-
 W3C's "Web of Things" working group (WoT) is committed to address 
-some IoT uses cases using existing web technologies and fill the missing gap.
+some IoT problems using existing web technologies and fill the missing gap.
 
 While some described WoT as the HTML for IoT, 
-think that WoT protocols are mostly for machines than humans,
+think that WoT protocols are mostly for machines instead of humans,
 technically we are talking about REST APIs and JSON Schema for semantics.
 
 ## WHAT ? ##
@@ -73,7 +71,7 @@ The WebThings framework is based on simplified WoT proposed recommendations.
 
 The implementation is composed of:
 
-* WebThings API for devices that speaks REST on HTTP.
+* WebThings API for devices that speak REST on HTTP.
 * WebThings gateway can control them from a nice web application.
 * WebThings gateway's add-on adapter(s) to translate non WebThings devices or services to WebThings API.
 
@@ -87,9 +85,9 @@ https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framewor
 
 ### REQUIREMENTS: ###
 
-Today we will cover how can ODROID-XU4 can be a valid single board computer
+Today I will cover how can ODROID-XU4 can be a valid single board computer
 for hosting WebThings gateway software 
-which was originally developed on reference target Raspberry Pi.
+which was originally developed for reference target Raspberry Pi 3.
 
 [![ODROID-XU4](
 https://cdn.hardkernel.com/wp-content/uploads/2018/11/XU4SpecialPriceOffer.jpg
@@ -98,22 +96,22 @@ https://www.hardkernel.com/shop/odroid-xu4-special-price/
 "ODROID-XU4")
 
 Following instructions should also work for other ODROIDs with minor adaptations.
-If you need to pick one, may I suggest to consider to get 
+If you need to pick one, may I suggest to consider 
 [ODROID-H2](
 https://www.hardkernel.com/shop/odroid-h2/
 )
-, it should be a bit simpler to develop on x86_64 CPU architecture.
+because it should be a bit simpler to develop on x86_64 CPU architecture.
 
 Setup is not straightforward so you'll need a GNU/Linux host computer, 
 SD-card, Serial Port and Ethernet link.
-
 
 ### SETUP ARMBIAN: ###
 
 Mozilla reference image is based on Raspbian a Debian-10 port for Raspberry Pi,
 this image wont work on non Pi devices.
 
-Hopefully the Armbian project is also providing latest Debian to various ARM boards.
+Hopefully the Armbian project had just released latest images 
+to boot Debian-10 on various ARM boards.
 As well as Ubuntu which is also a derivative work of Debian.
 
 [![Armbian](
@@ -123,7 +121,7 @@ https://www.armbian.com/
 "Armbian")
 
 Debian or Ubuntu flavor of Armbian will work on ODROID-XU4,
-but let's download and then dump the Debian minimal image to a SD card.
+but let's download the minimal image and then dump it to a SD card.
 
 On a GNU/Linux system, I used an USB SD adapter and these command lines:
 
@@ -143,13 +141,15 @@ time 7z e -so "$release.7z" "$release.img" | sudo dd bs=4MB of="$disk"
 #| 562036736 bytes (562 MB, 536 MiB) copied, 142.735 s, 3.9 MB/s 
 ```
 
-
 ## BOOTING ODROID ##
 
-Then insert the SD image on ODROID-XU4, if you have the serial port configured
+Then insert the SD image on ODROID-XU4,
+if you have the serial port configured
 you should be able to view the boot log:
 
 ```
+screen /dev/ttyUSB0 115200
+
 #| U-Boot 2017.05-armbian (Feb 17 2020 - 07:52:44 +0100) for ODROID-XU4
 #|
 #| CPU:   Exynos5422 @ 800 MHz
@@ -226,8 +226,8 @@ and asked to setup default user:
 ```
 
 Once done let's inspect system,
-and install a service that will help to connect remotely using SSH
-with the Ethernet cable plugged in.
+and install a multi-cast DNS service that will help 
+to connect remotely using SSH.
 
 ```
 root@odroidxu4:~# cat /etc/os-release 
@@ -254,8 +254,7 @@ root@odroidxu4:~# sudo apt-get install avahi-daemon
 root@odroidxu4:~# reboot
 ```
 
-Once rebooted, let's check a SSH login using multi-cast DNS
-to discover our ssh server's IP from it's host-name.
+Once rebooted, let's login using SSH with hostname.local address instead of IP..
 
 ```sh
 ssh root@odroidxu4.local
@@ -475,7 +474,7 @@ so please report issues to related projects,
 I (@rzr on github) 'll be glad to share hints or fixes.
 
 It goes even beyond than that, any stuff that has an API can be managed using WebThings platform.
-As an example I made the Activity Pub adapter that allows to post message to 
+As an example I made the Activity Pub adapter that allows to post a public message to 
 mastodon social network when some conditions are met.
 
 Automation are possible using the rule engine where user can link sensors to actuators
@@ -486,8 +485,9 @@ Mozilla's WebThings project is a good demonstration about how a service could lo
 but is operated totally differently what you'll find today on the IoT market.
 Remote control is possible from a progressive web app served by the gateway itself.
 
-In my opinion, This is much simpler and trustworthy that a closed source application 
-you're forced to installed to get access to the devices you bought.
+In my opinion, This is much simpler and trustworthy than
+you are forced to install an app from a store on personal phones
+to get access to the devices you bought.
 
 Your feedback is welcome, then WebThings can be detailed more.
 
