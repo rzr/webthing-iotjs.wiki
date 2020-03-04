@@ -13,8 +13,11 @@ or just user control thought the Web GUI or [[WebApp]].
 Gateway is hosted inside user's local network,
 and can run on a GNU/Linux system like a cheap Single Board Computer.
 
-[![ThingsGateway](https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png)](https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framework-connecting-devices-web/# "ThingsGateway")
-
+[![ThingsGateway](
+https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png
+)](
+https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framework-connecting-devices-web/#
+"ThingsGateway")
 
 Technically, Things project is architectured using RESTful principles:
 

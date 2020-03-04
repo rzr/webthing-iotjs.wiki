@@ -34,4 +34,5 @@ build:
 	sync
 
 docker: docker-compose.yml
+	-git commit -sam 'WIP: '
 	docker-compose up --build

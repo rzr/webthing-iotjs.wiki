@@ -1,43 +1,84 @@
 # ARMBIAN #
 
-Mozilla Webthings is a platform for controling devices,
-the original goal was to provide a solution for users 
-to manage a smart home on their own control.
+Mozilla Webthings is a platform for controling devices.
+Its main purpose is to provide a solution for users 
+to manage a smart home that will stay under their own control,
+this article will tell you why and how to set it up on Odroid-XU4.
 
-Since couple of years ago, cloud opperated devices showed some limitations
-regarding reliability or privacy.
-Personnally I consider that revelling user's data is a problem that everyone should consider,
-actually in Europe regulation is also promoting "Privacy By design" architecture.
+[![Webthings](
+https://hacks.mozilla.org/files/2019/04/mozilla_webthings_wordmark-500x168.png
+)](
+https://iot.mozilla.org/
+"WebThings")
 
-This mozilla IoT project is a good demonstration about how a service could look same to user
-but is opperated totally differently than what you'll find on the IoT market.
+## WHY ? ##
+
+Since a couple of years, cloud opperated devices showed some limitations
+regarding reliability or privacy and other annoyances 
+such as interoperability I will not detail for now.
+
+Let's focus on just the privacy concern:
+I personnally consider that revelling (any) user's data is a problem that everyone should consider
+before adopting any service or deploying any devices in their environement.
+Those who claim that they have nothing to hide are welcome to share their credit cards numbers.
+So be wise and nice and responsible because your privacy policy is not just a personal thing, 
+your choices will also affect other family members or even your guests.
+
+Hopefuly since a couple of years some progress also in regulation domain.
+Europe started with GDPR which is introducting some concepts 
+and also promoting "Privacy by Design" architectures.
+Since others states followed (UK, California...).
+
+[![GPDR](
+https://image.flaticon.com/icons/svg/1355/1355238.svg
+)](
+https://edpb.europa.eu/our-work-tools/public-consultations-art-704/2019/guidelines-42019-article-25-data-protection-design_en
+"GDPR")
+
+## WHO ? ##
+
+It is reasonable to predict that connected devices market might change in near future.
+
+Meanwhile, you can be ahead and adopt Mozilla IoT platform.
+Since dawn of its development the project was explicitly designed 
+to avoid that *your* data goes to *someone else*'s cloud.
 
 The principe is simple, all home devices are connected to the home network,
 and data just stays in, nothing is going out of sight.
 
-Without getting too depth in details, 
-there are many IoT standards today,
-one of them are results of "Web of Things" working group (WoT).
 
-W3C the origanization in charge of standardization of the world wide web,
-is also commited to address some IoT uses cases using existing web technologies.
+Without getting too depth in details,
+there are many IoT standards today,
+and probably none will be approprate to match all use cases.
+But there are many overlaps that could be abstracted with common technology,
+this is the mission of W3C the origanization
+known for the standardization of the world wide web (HTML/HTTP/XML...).
+
+W3C's "Web of Things" working group (WoT) is commited to address 
+some IoT uses cases using existing web technologies and fill the missing gap.
 
 While some decribed WoT as the HTML for IoT, 
-think that WoT protocols are mostly for computers than humans,
+think that WoT protocols are mostly for machines than humans,
 technically we are talking about REST API and JSON Schemas for semantics.
 
-The webthing implementation of WoT principiles is done at different levels;
+The webthing simplified implementation of WoT principiles is done at different levels;
 
 * Native Webthings devices speaks WebThings on HTTP
-* WebThings gateway can control them
+* WebThings gateway can control them from a nice web application.
 * WebThings gateway's addon can translate non webthing devices or services to WebThing API.
+
+[![ThingsGateway](
+https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png
+)](
+https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framework-connecting-devices-web/#
+"ThingsGateway")
+
+
+## SETUP ##
 
 Today we will cover how can Odroid-Xu4 can be a good board for hosting WebThing gateway software
 which was originaly developed on reference target Raspberry Pi.
 
-https://hacks.mozilla.org/files/2019/04/mozilla_webthings_wordmark-500x168.png
-
-## SETUP ##
 
 ```
 disk='/dev/disk/by-id/usb-Generic-_USB3.0_CRW_-0_000000021716-0:0' # TODO
@@ -383,3 +424,14 @@ chmod a+rwX -R  /var/run/webthings-gateway/.mozilla-iot/data/internet-radio
 
 root@odroidxu4:/etc/webthings-gateway/addons/internet-radio# ffplay -nodisp  /usr/share/sounds/alsa/Front_Center.wav
 root@odroidxu4:/etc/webthings-gateway/addons/internet-radio# addgroup webthings audio
+
+
+## CONCLUSION ##
+
+
+Mozilla's WebThings project is a good demonstration about how a service could look same to user
+but is opperated totally differently what you'll find today on the IoT market.
+Remote control is possible for a progressive web app served by the gateway itself.
+
+In my opinion, This is much simpler and trustworthy that a closed source application 
+you're forced to installed to get access to the devices you bought.
