@@ -36,3 +36,10 @@ build:
 docker: docker-compose.yml
 	-git commit -sam 'WIP: '
 	docker-compose up --build
+
+%.odt: %.md
+	pandoc -f markdown -t odt < $< > $@
+
+%.html: %.md
+	pandoc -f markdown -t html < $< > $@
+
