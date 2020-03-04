@@ -1,32 +1,34 @@
-# ARMBIAN #
+# WEBTHINGS ON ARMBIAN #
 
-Mozilla Webthings is a platform for controling devices.
-Its main purpose is to provide a solution for users 
-to manage a smart home that will stay under their own control,
-this article will tell you why and how to set it up on Odroid-XU4.
+Mozilla WebThings is a platform for controlling home's devices.
 
-[![Webthings](
-https://hacks.mozilla.org/files/2019/04/mozilla_webthings_wordmark-500x168.png
+It's main purpose is to give user the ability to setup and control
+a smart home without relying on third party services.
+
+This article will tell you why and how to set it up on ODROID-XU4.
+
+[![WebThings](
+https://hacks.mozilla.org/files/2019/04/mozilla_WebThings_wordmark-500x168.png
 )](
 https://iot.mozilla.org/
 "WebThings")
 
 ## WHY ? ##
 
-Since a couple of years, cloud opperated devices showed some limitations
+Since a couple of years, cloud operated devices showed some limitations
 regarding reliability or privacy and other annoyances 
 such as interoperability I will not detail for now.
 
 Let's focus on just the privacy concern:
-I personnally consider that revelling (any) user's data is a problem that everyone should consider
-before adopting any service or deploying any devices in their environement.
+I personally consider that reveling (any) user's data is a problem that everyone should consider
+before adopting any service or deploying any devices in their environment.
 Those who claim that they have nothing to hide are welcome to share their credit cards numbers.
-So be wise and nice and responsible because your privacy policy is not just a personal thing, 
+So be wise, nice and responsible because your privacy policy is not just a personal thing, 
 your choices will also affect other family members or even your guests.
 
-Hopefuly since a couple of years some progress also in regulation domain.
-Europe started with GDPR which is introducting some concepts 
-and also promoting "Privacy by Design" architectures.
+Hopefully since a couple of years some progress also in regulation domain.
+Europe started with GDPR which is introducing some concepts in the chain of personal data.
+Like article 25 which recommends "Privacy by Design" architectures.
 Since others states followed (UK, California...).
 
 [![GPDR](
@@ -43,31 +45,33 @@ Meanwhile, you can be ahead and adopt Mozilla IoT platform.
 Since dawn of its development the project was explicitly designed 
 to avoid that *your* data goes to *someone else*'s cloud.
 
-The principe is simple, all home devices are connected to the home network,
+The key principle is pretty simple:
+all home devices are connected to the home network,
 and data just stays in, nothing is going out of sight.
-
 
 Without getting too depth in details,
 there are many IoT standards today,
-and probably none will be approprate to match all use cases.
+and probably none will be appropriate to match all use cases.
 But there are many overlaps that could be abstracted with common technology,
-this is the mission of W3C the origanization
+this is the mission of W3C the organization
 known for the standardization of the world wide web (HTML/HTTP/XML...).
 
-W3C's "Web of Things" working group (WoT) is commited to address 
+W3C's "Web of Things" working group (WoT) is committed to address 
 some IoT uses cases using existing web technologies and fill the missing gap.
 
-While some decribed WoT as the HTML for IoT, 
+While some described WoT as the HTML for IoT, 
 think that WoT protocols are mostly for machines than humans,
-technically we are talking about REST API and JSON Schemas for semantics.
+technically we are talking about REST APIs and JSON Schema for semantics.
 
 ## WHAT ? ##
 
-The webthing simplified implementation of WoT principiles is done at different levels;
+The WebThings framework is based on simplified WoT proposed recommendations.
 
-* Native Webthings devices speaks WebThings on HTTP
+The implementation is composed of:
+
+* WebThings API for devices that speaks REST on HTTP.
 * WebThings gateway can control them from a nice web application.
-* WebThings gateway's addon can translate non webthing devices or services to WebThing API.
+* WebThings gateway's add-on adapter(s) to translate non WebThings devices or services to WebThings API.
 
 [![ThingsGateway](
 https://hacks.mozilla.org/files/2017/06/things_gateway_architecture-500x433.png
@@ -77,33 +81,36 @@ https://blog.mozilla.org/blog/2018/02/06/announcing-project-things-open-framewor
 
 ## HOW ? ##
 
-### SETUP ###
+### REQUIREMENTS: ###
 
-Today we will cover how can Odroid-Xu4 can be a valid single board computer
-for hosting WebThing gateway software 
-which was originaly developed on reference target Raspberry Pi.
+Today we will cover how can ODROID-XU4 can be a valid single board computer
+for hosting WebThings gateway software 
+which was originally developed on reference target Raspberry Pi.
 
-[![Odroid-XU4](
+[![ODROID-XU4](
 https://cdn.hardkernel.com/wp-content/uploads/2018/11/XU4SpecialPriceOffer.jpg
 )](
 https://www.hardkernel.com/shop/odroid-xu4-special-price/
-"Odroid-XU4")
+"ODROID-XU4")
 
-Following instructions should also work for other Odroids with minor adaptations.
+Following instructions should also work for other ODROIDs with minor adaptations.
 If you need to pick one, may I suggest to consider to get 
-[Odroid-H2](
+[ODROID-H2](
 https://www.hardkernel.com/shop/odroid-h2/
 )
 , it should be a bit simpler to develop on x86_64 CPU architecture.
 
+Setup is not straightforward so you'll need a GNU/Linux host computer, 
+SD-card, Serial Port and Ethernet link.
 
-### ARMBIAN ###
 
-Mozilla reference image is based on Raspbian a debian-10 port for RaspberryPi,
+### SETUP ARMBIAN: ###
+
+Mozilla reference image is based on Raspbian a Debian-10 port for Raspberry Pi,
 this image wont work on non Pi devices.
 
-Hopefully the Armbian project is also providing latest debian to various ARM boards.
-As well as Ubuntu which is also a derivate work of debian.
+Hopefully the Armbian project is also providing latest Debian to various ARM boards.
+As well as Ubuntu which is also a derivative work of Debian.
 
 [![Armbian](
 https://www.armbian.com/wp-content/uploads/2018/03/logo2.png
@@ -111,8 +118,8 @@ https://www.armbian.com/wp-content/uploads/2018/03/logo2.png
 https://www.armbian.com/
 "Armbian")
 
-Debian or Ubuntu flavor of Armbian will work on Odroid-XU4,
-but let's download and then dump the debian minimal image to a SD card.
+Debian or Ubuntu flavor of Armbian will work on ODROID-XU4,
+but let's download and then dump the Debian minimal image to a SD card.
 
 On a GNU/Linux system, I used an USB SD adapter and these command lines:
 
@@ -122,11 +129,11 @@ lsblk # Will list your disks make sure to use the right one
 disk='/dev/disk/by-id/usb-Generic-_USB3.0_CRW_-0_000000021716-0:0' # 
 file "$disk" # TODO
 
-release="Armbian_20.02.1_Odroidxu4_buster_current_5.4.19_minimal"
+release="Armbian_20.02.1_ODROIDxu4_buster_current_5.4.19_minimal"
 url="https://dl.armbian.com/odroidxu4/archive/${release}.7z"
 
 sudo sync
-sudo apt-get install curl 7zip-full time # Install those tools on debian or adapt
+sudo apt-get install curl 7zip-full time # Install those tools on Debian or adapt
 time curl -O "$url" # 3sec 155313070c
 time 7z e -so "$release.7z" "$release.img" | sudo dd bs=4MB of="$disk"
 #| 562036736 bytes (562 MB, 536 MiB) copied, 142.735 s, 3.9 MB/s 
@@ -135,15 +142,15 @@ time 7z e -so "$release.7z" "$release.img" | sudo dd bs=4MB of="$disk"
 
 ## BOOTING ODROID ##
 
-Then insert the SD image on Odroid-XU4, if you have the serial port configured
+Then insert the SD image on ODROID-XU4, if you have the serial port configured
 you should be able to view the boot log:
 
 ```
 #| U-Boot 2017.05-armbian (Feb 17 2020 - 07:52:44 +0100) for ODROID-XU4
 #|
 #| CPU:   Exynos5422 @ 800 MHz
-#| Model: Odroid XU4 based on EXYNOS5422
-#| Board: Odroid XU4 based on EXYNOS5422
+#| Model: ODROID XU4 based on EXYNOS5422
+#| Board: ODROID XU4 based on EXYNOS5422
 #| Type:  xu4
 #| DRAM:  2 GiB
 #| MMC:   EXYNOS DWMMC: 0, EXYNOS DWMMC: 1
@@ -243,8 +250,8 @@ root@odroidxu4:~# sudo apt-get install avahi-daemon
 root@odroidxu4:~# reboot
 ```
 
-Once rebooted, let's check a SSH login using multicast DSN to discover our ssh server
-from its hostname.
+Once rebooted, let's check a SSH login using multi-cast DNS
+to discover our ssh server's IP from it's host-name.
 
 ```sh
 ssh root@odroidxu4.local
@@ -252,8 +259,8 @@ ssh root@odroidxu4.local
 
 ## EXTRA STORAGE: ##
 
-Optionnaly you can skip or use this trick to preserve SDcard's life span.
-I just plugged a pair of USB sticks of 4GB each to the 2 USB3 ports of ODroid.
+Optionally you can skip or use this trick to preserve SD-card's life span.
+I just plugged a pair of USB sticks of 4GB each to the two USB3 ports of ODROID.
 
 This extra USB mass storage will be used for swap memory and docker.
 once mounted as follow:
@@ -316,7 +323,7 @@ $sudo docker version # 18.09.7
 
 ## BUILD BINARIES: ##
 
-There are various way to use mozilla webthing platform,
+There are various way to use Mozilla WebThings platform,
 the simplest one would be to use the deb package built for Raspbian
 but ARMv6 version won't be optimized for our ARMv7 CPU.
 
@@ -324,9 +331,9 @@ So let's try to build it again on device using docker
 to make sure the whole process is replicable.
 
 It was for latest release 0.11.0, so I published 
-"webthings-gateway_0.11.0-1_armhf-debian-buster.deb" package at:
+"WebThings-gateway_0.11.0-1_armhf-debian-buster.deb" package at:
 
-* <https://bintray.com/rzr/deb/webthings-gateway#files>
+* <https://bintray.com/rzr/deb/WebThings-gateway#files>
 
 Feel free to install this one or rebuild on device 
 using the following steps:
@@ -345,13 +352,13 @@ sudo docker image ls
 #| <none>               <none>              c0edf15b50a7        About an hour ago   122MB
 #| gatewaydeb_default   latest              32e5bdf8321c        8 hours ago         843MB
 #| <none>               <none>              51a23a2e7130        9 hours ago         1.04GB
-#| debian               10                  3eee7456d779        3 weeks ago         92.8MB
+#| Debian               10                  3eee7456d779        3 weeks ago         92.8MB
 
 du -hsc ./dist/*
-#| 21M     ./dist/webthings-gateway_0.11.0-1_armhf-debian-buster.deb
+#| 21M     ./dist/WebThings-gateway_0.11.0-1_armhf-debian-buster.deb
 
-sudo chmod -Rv 700  ./dist/webthings-gateway_*.deb
-sudo apt install -y ./dist/webthings-gateway_*.deb
+sudo chmod -Rv 700  ./dist/WebThings-gateway_*.deb
+sudo apt install -y ./dist/WebThings-gateway_*.deb
 #| Need to get 0 B/40.5 MB of archives.
 #| After this operation, 180 MB of additional disk space will be used.
 #| Do you want to continue? [Y/n] Y
@@ -363,16 +370,17 @@ sudo reboot
 
 ## WEBAPP ##
 
-The most difficult part was done, 
-we're done with command lines,
-now let's wear the user hat.
+Now 
+the most difficult part is done
+let's wear the user hat:
+no more command lines!
 
 Let's connect to the dashboard.
 
 * <http://odroidxu4.local:8080/>
 
 
-Welcome page should appear:
+Welcome page should appear as:
 ```
  | Mozilla IoT
  | Welcome
@@ -383,8 +391,8 @@ Welcome page should appear:
  | [Skip]
 ```
 The gateway can be registered on mozilla.org for remote management,
-but let's *skip* creating a subdomain for now, 
-as we won't use the gateway from the Internet for our experiments.
+this is optional, sot let's *skip* subdomain
+as we won't use the gateway from the Internet for our first experiment.
 
 Next page will ask to create (local) credentials:
 
@@ -398,31 +406,30 @@ Next page will ask to create (local) credentials:
 | [Next]
 ```
 
-And we’re ready to add some webthings .
+And we’re ready to add some WebThings .
 
 
 You can start filling your dashboard with Virtual Resources,
 
 First hit the "burger menu" icon on top left, 
-go to settings page, and then go to the addons page.
+go to settings page, and then go to the "addons" page.
 
-Here you can enable a "Virtual Things" adapter:
+There you can enable a "Virtual Things" adapter:
 
 * URL: <https://odroidxu4.local/settings/addons/>
 
 ```
- | virtual-things-adapter 0.1.4
+ | virtual-things-adapter
  | Mozilla IoT Virtual Things Adapter
  | by Mozilla IoT
 ```
 
-Once enabled It should be listed along ThingURLAdapter on the adapters page:
+Once enabled It should be listed on the adapters page:
 
 * URL: <https://odroidxu4.local/settings/adapters>
 
 ```
  | VirtualThingsAdapter (virtual-things)
- | ThingURLAdapter (thing-url-adapter)
 ```
 
 You can then go back to the 1st Things page (it’s the first entry in the menu):
@@ -439,7 +446,9 @@ We can start adding "things" by pressing the bottom menu.
 
 Then press "Done" at bottom.
 
-From this point, you can decide to control a virtual lamp from the UI, and even establish some basic rules (second entry in menu) with more virtual resources.
+From this point, you can decide to control a virtual lamp from the UI, 
+and even establish some basic rules (second entry in menu) 
+with more virtual resources.
 
 ![virtual-things](
 https://camo.githubusercontent.com/889a86101e7da4037c3f4bfbb05a5899f5eae0f7/68747470733a2f2f732d6f70656e736f757263652e6f72672f77702d636f6e74656e742f75706c6f6164732f323031382f30342f7669727475616c2d7468696e67732d31303234783739352e706e67#./file/virtual-things-1024x795.png
@@ -457,22 +466,29 @@ A typical use of add on adapter is to connect a device that speaks an other prot
 then the addon is just translated to WebThings abstractions 
 so the gateway can support Zigbee, ZWave devices you'll find on the market.
 
-That said some addons might not work flawlessly on our Odroid-XU4 setup,
-so please report issues to related projects, I (@rzr on github) 'll be glad to share hints or fixes.
+That said some addons might not work flawlessly on our ODROID-XU4 setup,
+so please report issues to related projects,
+I (@rzr on github) 'll be glad to share hints or fixes.
 
-It goes even behond that that, any stuff that has an API can be managed using webthing platform.
+It goes even beyond than that, any stuff that has an API can be managed using WebThings platform.
 As an example I made the Activity Pub adapter that allows to post message to 
 mastodon social network when some conditions are met.
 
-Automations are possible using the rule engine where user can link sensors to actuators
-to establish "smart behaviours".
+Automation are possible using the rule engine where user can link sensors to actuators
+to establish "smart behaviors".
 
 To conclude, 
 Mozilla's WebThings project is a good demonstration about how a service could look same to user
-but is opperated totally differently what you'll find today on the IoT market.
+but is operated totally differently what you'll find today on the IoT market.
 Remote control is possible from a progressive web app served by the gateway itself.
 
 In my opinion, This is much simpler and trustworthy that a closed source application 
 you're forced to installed to get access to the devices you bought.
 
-Your feedback is welcome, then webthings can be detailed more.
+Your feedback is welcome, then WebThings can be detailed more.
+
+<!--  LocalWords: 
+    ODROIDs WEBTHINGS ODROID WebThings XU GDPR IoT WoT
+    JSON APIs Armbian Raspbian ARMv replicable Zigbee
+    ZWave
+-->
