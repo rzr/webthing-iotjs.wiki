@@ -9,5 +9,5 @@ or even better make pull request (just edit in github) that insert "TODO marks" 
 
 Support is also possible, ask in:
 
-* https://github.com/rzr/webthing-iotjs
-* irc://irc.mozilla.org/#iot
+* <https://github.com/rzr/webthing-iotjs>
+* <irc://irc.mozilla.org/#iot>
