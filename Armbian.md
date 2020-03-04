@@ -35,7 +35,11 @@ Since others states followed (UK, California...).
 https://image.flaticon.com/icons/svg/1355/1355238.svg
 )](
 https://edpb.europa.eu/our-work-tools/public-consultations-art-704/2019/guidelines-42019-article-25-data-protection-design_en
-"GDPR")
+"GDPR icon from Wichai.wi @ flaticons")
+
+Icons made by <a href="https://www.flaticon.com/authors/wichaiwi" title="Wichai.wi">Wichai.wi</a> from <a href="https://www.flaticon.com/" title="Flaticon"> www.flaticon.com</a>
+
+
 
 ## WHO ? ##
 
@@ -492,3 +496,4 @@ Your feedback is welcome, then WebThings can be detailed more.
     JSON APIs Armbian Raspbian ARMv replicable Zigbee
     ZWave
 -->
+
