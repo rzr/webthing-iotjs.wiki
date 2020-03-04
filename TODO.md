@@ -3,6 +3,7 @@
 Work in progress to be documented in separate pages.
 
 * [[MQTT]]
+* [[Armbian]]
 
 ## XR ##
 
