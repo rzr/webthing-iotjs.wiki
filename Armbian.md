@@ -511,8 +511,9 @@ Your feedback is welcome, then WebThings can be detailed more.
 -    <https://fosdem.org/2020/schedule/speaker/philippe_coval/>
 -    <https://www.hardkernel.com/shop/odroid-xu4-special-price/>
 -    <https://www.armbian.com/>
--    <https://twitter.com/RzrFreeFr/status/1237784387346989057>
 -    <https://edpb.europa.eu/our-work-tools/public-consultations-art-704/2019/guidelines-42019-article-25-data-protection-design_en>
+-    <https://mastodon.social/@rzr/103805535349436510>
+-    <https://twitter.com/RzrFreeFr/status/1237784387346989057>
 
 <!--  LocalWords: 
     ODROIDs WEBTHINGS ODROID WebThings XU GDPR IoT WoT
