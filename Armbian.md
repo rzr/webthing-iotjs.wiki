@@ -7,7 +7,7 @@ a "smart home" on your own without relying on third party services.
 
 This article will tell you why and how to set it up on ODROID-XU4.
 
-![WebThings](
+![WebThings Logo](
 https://hacks.mozilla.org/files/2019/04/mozilla_webthings_wordmark-500x168.png
 ){width=400}
 
@@ -102,7 +102,7 @@ Today I will cover how can ODROID-XU4 can be a valid single board computer
 for hosting WebThings gateway software 
 which was originally developed for reference target Raspberry Pi 3.
 
-[![ODROID-XU4](
+![ODROID-XU4](
 https://cdn.hardkernel.com/wp-content/uploads/2018/11/XU4SpecialPriceOffer.jpg
 ){width=400}
 
@@ -124,7 +124,7 @@ this image wont work on non Pi devices.
 Hopefully the Armbian project has just released images 
 to boot latest Debian-10 on various ARM boards.
 
-![Armbian](
+![Armbian.com](
 https://www.armbian.com/wp-content/uploads/2018/03/logo2.png
 ){width=400}
 
