@@ -19,7 +19,7 @@ Resources:
 
 * <https://linuxfr.org/news/nouvelle-carte-oshw-pour-mesurer-la-qualite-de-l-air-interieur#>
 * <https://www.slideshare.net/rzrfreefr/mozillathingsfosdem2019/22>
-
+* <https://archive.fosdem.org/2019/schedule/event/project_things/>
 
 ### SYSTEMD: ###
 
@@ -147,7 +147,7 @@ so MQTT can be used in device firmware too.
 ## MORE: ##
 
 Then it could be a good exercise to port nanomsg to IoT.js, 
-and then make an adapter [[Addons]]for moziot [[Gateway]],
+and then make an adapter [[Addons]] for moziot [[Gateway]],
 the other simpler approach is to use nodejs (I can share ported code ask me)
 
 And then next one can try to do a RUST version:
@@ -159,5 +159,5 @@ And then next one can try to do a RUST version:
 
 * <https://creativecommons.org/licenses/by-sa/4.0/>
 
-* URL: <https://github.com/rzr/webthing-iotjs/wiki/XR>
+* URL: <https://github.com/rzr/webthing-iotjs/wiki/MQTT>
 
